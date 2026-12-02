@@ -23,7 +23,7 @@
 }
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 16px; scroll-padding-bottom: calc(90px + env(safe-area-inset-bottom)); }
-body { margin: 0; background: var(--color-background); color: var(--color-text); font: 400 1rem/1.65 var(--font-body); padding-bottom: calc(84px + env(safe-area-inset-bottom)); }
+body { margin: 0; background: var(--color-background); color: var(--color-text); font: 400 1rem/1.65 var(--font-body); padding-bottom: 0; }
 h1,h2,h3,h4,p { margin: 0; }
 h1,h2,h3,h4 { font-family: var(--font-heading); color: var(--color-heading); line-height: 1.2; }
 a { color: inherit; text-decoration: none; }
@@ -177,4 +177,27 @@ h2 { font-size: clamp(1.85rem, 4vw, 3rem); font-weight: 700; letter-spacing: -.0
   .hero-mark img { width: min(85%, 280px); }
   .brand-symbol { width: 44px; flex-basis: 44px; }
   .brand-wordmark, .footer-wordmark { width: 180px; }
+}
+
+/* UX móvil: contacto contextual, sin duplicar la acción principal */
+.mobile-contact {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(100%);
+  transition: opacity 200ms ease, transform 200ms ease, visibility 200ms;
+  padding-block: 6px calc(6px + env(safe-area-inset-bottom));
+}
+.mobile-contact.is-visible {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+@media (max-width: 619px) {
+  .site-header { padding-block: 8px; gap: 0 16px; }
+  .hero { padding-block: 18px 16px; gap: 10px; }
+  .hero-lead { margin-top: 10px; }
+  .hero-actions { margin-top: 12px; gap: 0 16px; }
+  .hero .eyebrow { margin-bottom: 8px; }
 }
