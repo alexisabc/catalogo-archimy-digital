@@ -1,19 +1,29 @@
 /* =========================================================
-   ARCHIMY DIGITAL - STYLESHEET (MOBILE-FIRST)
+   ARCHIMY DIGITAL - STYLESHEET (MOBILE-FIRST / S-RGB)
    ========================================================= */
 
 :root {
-  --bg: #071122;
-  --surface: #0e1e38;
-  --surface-elevated: #13284a;
-  --primary: #00d2ff;
-  --primary-soft: rgba(0, 210, 255, 0.14);
-  --accent-gold: #e5b84b;
-  --border: rgba(0, 210, 255, 0.22);
-  --text: #f8fafc;
-  --muted: #a3b8d1;
-  --whatsapp: #25d366;
-  --whatsapp-text: #04210f;
+  /* Identidad y acentos */
+  --gold-kintsugi: #C59B27;
+  --gold-soft: rgba(197, 155, 39, 0.14);
+  --gold-border: rgba(197, 155, 39, 0.34);
+  --sepia: #704214;
+  --sepia-soft: rgba(112, 66, 20, 0.24);
+
+  /* Estructurales y neutros */
+  --black-solid: #000000;
+  --graphite: #1A1A1A;
+  --surface: #141414;
+  --surface-elevated: #202020;
+  --steel: #4A4F55;
+  --ivory: #F7F6F2;
+  --white: #FFFFFF;
+  --muted: #C8C6BE;
+
+  /* Acción directa WhatsApp */
+  --whatsapp: #25D366;
+  --whatsapp-text: #04210F;
+
   --radius-lg: 18px;
   --radius-md: 14px;
 }
@@ -35,8 +45,8 @@ html {
 
 body {
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-  background-color: var(--bg);
-  color: var(--text);
+  background-color: var(--black-solid);
+  color: var(--ivory);
   line-height: 1.55;
   padding-bottom: calc(88px + env(safe-area-inset-bottom));
   overflow-x: hidden;
@@ -56,10 +66,10 @@ body {
   justify-content: space-between;
   gap: 10px;
   padding: 10px 14px;
-  background: rgba(14, 30, 56, 0.9);
+  background: rgba(26, 26, 26, 0.92);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
-  border: 1px solid var(--border);
+  border: 1px solid var(--gold-border);
   border-radius: var(--radius-md);
   margin-bottom: 16px;
 }
@@ -71,10 +81,11 @@ body {
   font-weight: 800;
   font-size: 1.05rem;
   letter-spacing: -0.3px;
+  color: var(--white);
 }
 
 .topbar-brand span {
-  color: var(--primary);
+  color: var(--gold-kintsugi);
 }
 
 .brand-logo {
@@ -92,9 +103,9 @@ body {
 .cita-pill {
   font-size: 0.75rem;
   font-weight: 700;
-  color: var(--primary);
-  background: var(--primary-soft);
-  border: 1px solid var(--border);
+  color: var(--gold-kintsugi);
+  background: var(--gold-soft);
+  border: 1px solid var(--gold-border);
   padding: 5px 10px;
   border-radius: 999px;
   white-space: nowrap;
@@ -102,8 +113,8 @@ body {
 
 /* Hero con logo protagonista */
 .hero {
-  background: linear-gradient(160deg, #102547 0%, #081326 100%);
-  border: 1px solid var(--border);
+  background: linear-gradient(160deg, var(--graphite) 0%, var(--black-solid) 100%);
+  border: 1px solid var(--gold-border);
   border-radius: var(--radius-lg);
   padding: 28px 20px;
   text-align: center;
@@ -111,12 +122,12 @@ body {
 }
 
 .hero-logo {
-  width: clamp(118px, 34vw, 168px);
-  height: clamp(118px, 34vw, 168px);
+  width: clamp(120px, 34vw, 170px);
+  height: clamp(120px, 34vw, 170px);
   object-fit: contain;
   margin: 0 auto 14px;
   border-radius: 50%;
-  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.45), 0 0 0 2px rgba(229, 184, 75, 0.35);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.65), 0 0 0 2px var(--gold-kintsugi);
   display: none;
 }
 
@@ -129,7 +140,7 @@ body {
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.06em;
-  color: var(--accent-gold);
+  color: var(--gold-kintsugi);
   margin-bottom: 8px;
 }
 
@@ -139,10 +150,11 @@ body {
   font-weight: 800;
   margin-bottom: 12px;
   letter-spacing: -0.4px;
+  color: var(--white);
 }
 
 .hero h1 span {
-  color: var(--primary);
+  color: var(--gold-kintsugi);
 }
 
 .hero .hero-lead {
@@ -174,7 +186,7 @@ body {
   text-decoration: none;
   padding: 12px 20px;
   border-radius: var(--radius-md);
-  box-shadow: 0 6px 20px rgba(37, 211, 102, 0.25);
+  box-shadow: 0 6px 20px rgba(37, 211, 102, 0.22);
   transition: transform 0.15s ease, filter 0.15s ease;
 }
 
@@ -199,20 +211,27 @@ body {
 .quick-nav a {
   flex: 0 0 auto;
   text-decoration: none;
-  color: var(--text);
-  background: var(--surface);
-  border: 1px solid var(--border);
+  color: var(--ivory);
+  background: var(--graphite);
+  border: 1px solid var(--steel);
   padding: 8px 14px;
   border-radius: 999px;
   font-size: 0.85rem;
   font-weight: 600;
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+
+.quick-nav a:hover,
+.quick-nav a:active {
+  border-color: var(--gold-kintsugi);
+  color: var(--gold-kintsugi);
 }
 
 /* Secciones y Tarjetas */
 .section-title {
   font-size: clamp(1.18rem, 4.6vw, 1.42rem);
   font-weight: 800;
-  color: var(--primary);
+  color: var(--gold-kintsugi);
   margin-bottom: 14px;
 }
 
@@ -224,14 +243,20 @@ body {
 }
 
 .card {
-  background: var(--surface);
-  border: 1px solid var(--border);
+  background: var(--graphite);
+  border: 1px solid var(--steel);
   border-radius: var(--radius-md);
   padding: 18px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   gap: 16px;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.card:hover {
+  border-color: var(--gold-border);
+  background: var(--surface-elevated);
 }
 
 .card-header {
@@ -243,8 +268,8 @@ body {
 
 .card-icon {
   font-size: 1.45rem;
-  background: var(--primary-soft);
-  border: 1px solid var(--border);
+  background: var(--sepia-soft);
+  border: 1px solid var(--gold-border);
   width: 44px;
   height: 44px;
   border-radius: 12px;
@@ -258,7 +283,7 @@ body {
   font-size: 1.06rem;
   font-weight: 700;
   margin-bottom: 4px;
-  color: #ffffff;
+  color: var(--white);
 }
 
 .card-desc {
@@ -272,19 +297,19 @@ body {
   flex-direction: column;
   gap: 8px;
   padding-top: 12px;
-  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  border-top: 1px solid var(--steel);
 }
 
 .card-list li {
   font-size: 0.89rem;
-  color: #d8e4f2;
+  color: var(--ivory);
   padding-left: 18px;
   position: relative;
 }
 
 .card-list li::before {
   content: "✓";
-  color: var(--primary);
+  color: var(--gold-kintsugi);
   font-weight: 800;
   position: absolute;
   left: 0;
@@ -297,9 +322,9 @@ body {
   width: 100%;
   min-height: 44px;
   text-decoration: none;
-  color: var(--primary);
-  background: rgba(0, 210, 255, 0.08);
-  border: 1px solid var(--primary);
+  color: var(--gold-kintsugi);
+  background: var(--gold-soft);
+  border: 1px solid var(--gold-kintsugi);
   border-radius: 10px;
   font-weight: 700;
   font-size: 0.92rem;
@@ -308,14 +333,14 @@ body {
 
 .btn-card:active,
 .btn-card:hover {
-  background: var(--primary);
-  color: var(--bg);
+  background: var(--gold-kintsugi);
+  color: var(--black-solid);
 }
 
 /* Bloque puerta abierta */
 .open-door {
-  background: linear-gradient(145deg, rgba(0, 210, 255, 0.14) 0%, #0e1e38 100%);
-  border: 1.5px solid var(--primary);
+  background: linear-gradient(145deg, var(--sepia-soft) 0%, var(--graphite) 100%);
+  border: 1.5px solid var(--gold-kintsugi);
   border-radius: var(--radius-lg);
   padding: 22px 18px;
   margin-bottom: 28px;
@@ -324,7 +349,7 @@ body {
 .open-door h3 {
   font-size: 1.2rem;
   margin-bottom: 8px;
-  color: #ffffff;
+  color: var(--white);
 }
 
 .open-door p {
@@ -342,9 +367,9 @@ body {
 
 .tag {
   font-size: 0.8rem;
-  background: rgba(7, 17, 34, 0.7);
-  border: 1px solid var(--border);
-  color: var(--primary);
+  background: var(--black-solid);
+  border: 1px solid var(--gold-border);
+  color: var(--gold-kintsugi);
   padding: 5px 10px;
   border-radius: 8px;
   font-weight: 600;
@@ -362,15 +387,15 @@ body {
   display: flex;
   align-items: flex-start;
   gap: 12px;
-  background: var(--surface);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: var(--graphite);
+  border: 1px solid var(--steel);
   border-radius: var(--radius-md);
   padding: 14px;
 }
 
 .step-num {
-  background: var(--primary);
-  color: var(--bg);
+  background: var(--gold-kintsugi);
+  color: var(--black-solid);
   font-weight: 800;
   width: 28px;
   height: 28px;
@@ -385,6 +410,7 @@ body {
 .step-item h4 {
   font-size: 0.98rem;
   margin-bottom: 2px;
+  color: var(--white);
 }
 
 .step-item p {
@@ -398,7 +424,11 @@ body {
   color: var(--muted);
   font-size: 0.84rem;
   padding-top: 12px;
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  border-top: 1px solid var(--steel);
+}
+
+.footer strong {
+  color: var(--ivory);
 }
 
 .footer p + p {
@@ -411,10 +441,10 @@ body {
   bottom: 0;
   left: 0;
   right: 0;
-  background: rgba(7, 17, 34, 0.92);
+  background: rgba(0, 0, 0, 0.92);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  border-top: 1px solid var(--border);
+  border-top: 1px solid var(--gold-border);
   padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
   z-index: 999;
   display: flex;
