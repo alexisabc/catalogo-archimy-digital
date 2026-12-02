@@ -1,1 +1,454 @@
 
+/* =========================================================
+   ARCHIMY DIGITAL - STYLESHEET (MOBILE-FIRST)
+   ========================================================= */
+
+:root {
+  --bg: #071122;
+  --surface: #0e1e38;
+  --surface-elevated: #13284a;
+  --primary: #00d2ff;
+  --primary-soft: rgba(0, 210, 255, 0.14);
+  --border: rgba(0, 210, 255, 0.22);
+  --text: #f8fafc;
+  --muted: #a3b8d1;
+  --whatsapp: #25d366;
+  --whatsapp-text: #04210f;
+  --radius-lg: 18px;
+  --radius-md: 14px;
+}
+
+/* Reset y base */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+  line-height: 1.55;
+  padding-bottom: calc(88px + env(safe-area-inset-bottom));
+  overflow-x: hidden;
+}
+
+.wrapper {
+  width: 100%;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 16px;
+}
+
+/* Barra superior */
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 14px;
+  background: rgba(14, 30, 56, 0.85);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  margin-bottom: 16px;
+}
+
+.topbar-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 800;
+  font-size: 1.05rem;
+  letter-spacing: -0.3px;
+}
+
+.topbar-brand span {
+  color: var(--primary);
+}
+
+.brand-logo {
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+  border-radius: 6px;
+  display: none;
+}
+
+.brand-logo.is-visible {
+  display: block;
+}
+
+.cita-pill {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--primary);
+  background: var(--primary-soft);
+  border: 1px solid var(--border);
+  padding: 5px 10px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+/* Hero */
+.hero {
+  background: linear-gradient(160deg, #102547 0%, #081326 100%);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 26px 20px;
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.hero-logo {
+  max-width: 150px;
+  height: auto;
+  margin: 0 auto 14px;
+  display: none;
+}
+
+.hero-logo.is-visible {
+  display: block;
+}
+
+.hero h1 {
+  font-size: clamp(1.55rem, 6vw, 2.35rem);
+  line-height: 1.2;
+  font-weight: 800;
+  margin-bottom: 12px;
+  letter-spacing: -0.5px;
+}
+
+.hero h1 span {
+  color: var(--primary);
+}
+
+.hero p {
+  color: var(--muted);
+  font-size: clamp(0.95rem, 3.8vw, 1.08rem);
+  max-width: 560px;
+  margin: 0 auto 20px;
+}
+
+.hero .hero-note {
+  margin-top: 10px;
+  margin-bottom: 0;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+/* Botones principales WhatsApp */
+.btn-wa {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 50px;
+  background-color: var(--whatsapp);
+  color: var(--whatsapp-text);
+  font-weight: 800;
+  font-size: 1rem;
+  text-decoration: none;
+  padding: 12px 20px;
+  border-radius: var(--radius-md);
+  box-shadow: 0 6px 20px rgba(37, 211, 102, 0.25);
+  transition: transform 0.15s ease, filter 0.15s ease;
+}
+
+.btn-wa:active {
+  transform: scale(0.98);
+}
+
+/* Navegación rápida horizontal en móvil */
+.quick-nav {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 6px;
+  margin-bottom: 20px;
+  scrollbar-width: none;
+}
+
+.quick-nav::-webkit-scrollbar {
+  display: none;
+}
+
+.quick-nav a {
+  flex: 0 0 auto;
+  text-decoration: none;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 8px 14px;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+/* Secciones y Tarjetas */
+.section-title {
+  font-size: clamp(1.2rem, 4.8vw, 1.45rem);
+  font-weight: 800;
+  color: var(--primary);
+  margin-bottom: 14px;
+}
+
+.services-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+  margin-bottom: 28px;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.card-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.card-icon {
+  font-size: 1.5rem;
+  background: var(--primary-soft);
+  border: 1px solid var(--border);
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.card h3 {
+  font-size: 1.08rem;
+  font-weight: 700;
+  margin-bottom: 4px;
+  color: #ffffff;
+}
+
+.card-desc {
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.card-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.card-list li {
+  font-size: 0.9rem;
+  color: #d8e4f2;
+  padding-left: 18px;
+  position: relative;
+}
+
+.card-list li::before {
+  content: "✓";
+  color: var(--primary);
+  font-weight: 800;
+  position: absolute;
+  left: 0;
+}
+
+.btn-card {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 44px;
+  text-decoration: none;
+  color: var(--primary);
+  background: rgba(0, 210, 255, 0.08);
+  border: 1px solid var(--primary);
+  border-radius: 10px;
+  font-weight: 700;
+  font-size: 0.92rem;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.btn-card:active,
+.btn-card:hover {
+  background: var(--primary);
+  color: var(--bg);
+}
+
+/* Bloque puerta abierta */
+.open-door {
+  background: linear-gradient(145deg, rgba(0, 210, 255, 0.14) 0%, #0e1e38 100%);
+  border: 1.5px solid var(--primary);
+  border-radius: var(--radius-lg);
+  padding: 22px 18px;
+  margin-bottom: 28px;
+}
+
+.open-door h3 {
+  font-size: 1.2rem;
+  margin-bottom: 8px;
+  color: #ffffff;
+}
+
+.open-door p {
+  font-size: 0.94rem;
+  color: var(--muted);
+  margin-bottom: 16px;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.tag {
+  font-size: 0.8rem;
+  background: rgba(7, 17, 34, 0.7);
+  border: 1px solid var(--border);
+  color: var(--primary);
+  padding: 5px 10px;
+  border-radius: 8px;
+  font-weight: 600;
+}
+
+/* Pasos de atención */
+.steps-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+  margin-bottom: 28px;
+}
+
+.step-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  background: var(--surface);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: var(--radius-md);
+  padding: 14px;
+}
+
+.step-num {
+  background: var(--primary);
+  color: var(--bg);
+  font-weight: 800;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-size: 0.85rem;
+}
+
+.step-item h4 {
+  font-size: 0.98rem;
+  margin-bottom: 2px;
+}
+
+.step-item p {
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+
+/* Footer */
+.footer {
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.84rem;
+  padding-top: 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* Barra flotante móvil */
+.bottom-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: rgba(7, 17, 34, 0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-top: 1px solid var(--border);
+  padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+  z-index: 999;
+  display: flex;
+  justify-content: center;
+}
+
+.bottom-bar .btn-wa {
+  max-width: 480px;
+  min-height: 46px;
+  font-size: 0.95rem;
+  padding: 10px 18px;
+}
+
+/* =========================================================
+   TABLET & ESCRITORIO (>= 680px)
+   ========================================================= */
+@media (min-width: 680px) {
+  body {
+    padding-bottom: 36px;
+  }
+
+  .wrapper {
+    padding: 28px 24px;
+  }
+
+  .hero {
+    padding: 44px 36px;
+  }
+
+  .btn-wa {
+    width: auto;
+    display: inline-flex;
+    padding: 14px 28px;
+  }
+
+  .services-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+  }
+
+  .steps-list {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+  }
+
+  .step-item {
+    flex-direction: column;
+  }
+
+  .bottom-bar {
+    display: none;
+  }
+}
